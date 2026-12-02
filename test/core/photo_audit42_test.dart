@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -183,10 +183,10 @@ void main() {
       home: Scaffold(
         body: GalleryTab(
           plant: plant,
-          onShowFullPhoto: (_, __, ___, ____) {},
-          onShowPhotoOptions: (_, __, ___) {},
-          onUploadPhoto: (_, __) {},
-          onRefreshLlifle: (_, __) {},
+          onShowFullPhoto: (_, _, _, _) {},
+          onShowPhotoOptions: (_, _, _) {},
+          onUploadPhoto: (_, _) {},
+          onRefreshLlifle: (_, _) {},
         ),
       ),
     ));

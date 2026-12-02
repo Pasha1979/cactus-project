@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-17 · `main` · d9c5125 chore(secrets): move API keys to gitignore
+# HANDOFF (автоген) · 2026-11-27 · `main` · e4c3f82 feat: Flutter MCP toolkit (debug-only) + о
 
 Сделано:
-- d9c5125 chore(secrets): move API keys to gitignored env.json
-- c7d0dc2 chore(secrets): gitignore env.json and secrets
-- 049e08f chore(secrets): add empty env.example.json
-- ad77ab1 chore: baseline tag, decisions, project rules, featu
+- e4c3f82 feat: Flutter MCP toolkit (debug-only) + официальный
+- 0548b8f feat(ui): conflict archive screen with restore/keep 
+- 980a1d7 fix(audit): unify photo subsystem, trash queue, free
+- 736d6d4 chore(brain): checkpoint refresh
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

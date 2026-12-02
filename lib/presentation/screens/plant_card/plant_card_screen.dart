@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -299,8 +299,8 @@ class _PlantCardScreenState extends State<PlantCardScreen>
                             imageUrl: plant.countryFlag!,
                             width: 20,
                             height: 14,
-                            placeholder: (_, __) => const SizedBox(width: 20, height: 14),
-                            errorWidget: (_, __, ___) => const SizedBox(width: 20, height: 14),
+                            placeholder: (_, _) => const SizedBox(width: 20, height: 14),
+                            errorWidget: (_, _, _) => const SizedBox(width: 20, height: 14),
                           ),
                         ),
                       Text(
@@ -742,9 +742,9 @@ class _PlantCardScreenState extends State<PlantCardScreen>
                     ? CachedNetworkImage(
                         imageUrl: photoUrl,
                         fit: BoxFit.contain,
-                        placeholder: (_, __) => const CircularProgressIndicator(
+                        placeholder: (_, _) => const CircularProgressIndicator(
                             color: Colors.white,),
-                        errorWidget: (_, __, ___) => const Icon(
+                        errorWidget: (_, _, _) => const Icon(
                             Icons.broken_image,
                             color: Colors.red,
                             size: 100,),
@@ -752,7 +752,7 @@ class _PlantCardScreenState extends State<PlantCardScreen>
                     : Image.file(
                         File(photoUrl),
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const Icon(
+                        errorBuilder: (_, _, _) => const Icon(
                             Icons.broken_image,
                             color: Colors.red,
                             size: 100,),

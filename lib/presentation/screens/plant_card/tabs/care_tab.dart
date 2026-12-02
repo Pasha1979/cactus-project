@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../data/models/plant.dart';
 import '../widgets/care_tips_section.dart';
 import '../widgets/action_card.dart';

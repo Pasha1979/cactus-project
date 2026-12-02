@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-27 · `main` · 0548b8f feat(ui): conflict archive screen with res
+# HANDOFF (автоген) · 2026-12-02 · `main` · 2ddb3f1 fix: устранены предупреждения flutter anal
 
 Сделано:
+- 2ddb3f1 fix: устранены предупреждения flutter analyze (doc-к
+- e4c3f82 feat: Flutter MCP toolkit (debug-only) + официальный
 - 0548b8f feat(ui): conflict archive screen with restore/keep 
 - 980a1d7 fix(audit): unify photo subsystem, trash queue, free
-- 736d6d4 chore(brain): checkpoint refresh
-- 5fb7d1b chore(brain): R-37 always commit AND push to GitHub 
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

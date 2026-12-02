@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-17 · `main` · 34aef82 chore(cleanup): remove 100+ MB of IDE cach
+# HANDOFF (автоген) · 2026-11-27 · `main` · 0548b8f feat(ui): conflict archive screen with res
 
 Сделано:
-- 34aef82 chore(cleanup): remove 100+ MB of IDE caches and bui
-- d9c5125 chore(secrets): move API keys to gitignored env.json
-- c7d0dc2 chore(secrets): gitignore env.json and secrets
-- 049e08f chore(secrets): add empty env.example.json
+- 0548b8f feat(ui): conflict archive screen with restore/keep 
+- 980a1d7 fix(audit): unify photo subsystem, trash queue, free
+- 736d6d4 chore(brain): checkpoint refresh
+- 5fb7d1b chore(brain): R-37 always commit AND push to GitHub 
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

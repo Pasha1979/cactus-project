@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -356,8 +356,8 @@ class _EditPlantScreenState extends State<EditPlantScreen> {
                                 imageUrl: _flagUrl!,
                                 width: 40,
                                 height: 30,
-                                placeholder: (_, __) => const SizedBox(width: 40, height: 30),
-                                errorWidget: (_, __, ___) => const SizedBox(width: 40, height: 30),
+                                placeholder: (_, _) => const SizedBox(width: 40, height: 30),
+                                errorWidget: (_, _, _) => const SizedBox(width: 40, height: 30),
                               ),
                             )
                           : null,

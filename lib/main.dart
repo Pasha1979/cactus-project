@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mcp_toolkit/mcp_toolkit.dart';
 import 'package:provider/provider.dart';
@@ -221,6 +221,13 @@ class MyApp extends StatelessWidget {
           darkTheme: CactusTheme.dark(),
           themeMode: ThemeMode.system,
           routerConfig: appRouter,
+          // Мост для пакетов, ещё не мигрировавших на material_ui
+          // (table_calendar, syncfusion, flutter_map и др.).
+          // Убрать, когда зависимости перейдут на package:material_ui.
+          // ignore: deprecated_member_use
+          builder: (context, child) =>
+              // ignore: deprecated_member_use
+              MaterialUiCompatibilityBridge(child: child!),
         );
       }, // Исправлено: Закрывающая скобка для builder — фиксирует синтаксис (expected ';').
     ); // Исправлено: Закрывающая скобка для FutureBuilder — фиксирует unexpected token и missing identifier.

@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
 import '../../../../data/models/plant.dart';
@@ -191,10 +191,10 @@ class _GalleryTabState extends State<GalleryTab> {
                                         ? CachedNetworkImage(
                                             imageUrl: photo,
                                             fit: BoxFit.cover,
-                                            placeholder: (_, __) => const Center(
+                                            placeholder: (_, _) => const Center(
                                                 child:
                                                     CircularProgressIndicator(),),
-                                            errorWidget: (_, __, ___) =>
+                                            errorWidget: (_, _, _) =>
                                                 const Icon(Icons.broken_image,
                                                     color: Colors.red,
                                                     size: 48,),
@@ -202,7 +202,7 @@ class _GalleryTabState extends State<GalleryTab> {
                                         : Image.file(
                                             File(photo),
                                             fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) =>
+                                            errorBuilder: (_, _, _) =>
                                                 const Icon(Icons.broken_image,
                                                     color: Colors.red,
                                                     size: 48,),

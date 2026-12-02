@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart'; // Сохранено: Для adultImageUrl и userPhotos network.
@@ -127,8 +127,8 @@ class PlantCards extends StatelessWidget {
                                 CachedNetworkImage(
                                   imageUrl: plant.countryFlag!,
                                   height: 32,
-                                  placeholder: (_, __) => const SizedBox(height: 32),
-                                  errorWidget: (_, __, ___) => const SizedBox(height: 32),
+                                  placeholder: (_, _) => const SizedBox(height: 32),
+                                  errorWidget: (_, _, _) => const SizedBox(height: 32),
                                 ),
                           ),
                           Text('Страна: ${plant.country ?? "Не указана"}'),
@@ -539,16 +539,16 @@ class _PlantCardItem extends StatelessWidget {
                               ? CachedNetworkImage(
                                   imageUrl: photoUrl,
                                   fit: BoxFit.cover,
-                                  placeholder: (_, __) =>
+                                  placeholder: (_, _) =>
                                       const CircularProgressIndicator(
                                           strokeWidth: 2,),
-                                  errorWidget: (_, __, ___) => const Icon(
+                                  errorWidget: (_, _, _) => const Icon(
                                       Icons.error, color: Colors.red,),
                                 )
                               : Image.file(
                                   File(photoUrl),
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => const Icon(
+                                  errorBuilder: (_, _, _) => const Icon(
                                       Icons.error, color: Colors.red,),
                                 ),
                         )

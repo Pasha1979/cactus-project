@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../data/models/plant.dart';
@@ -76,8 +76,8 @@ class GeographySection extends StatelessWidget {
                                       imageUrl: countryFlag,
                                       width: 24,
                                       height: 16,
-                                      placeholder: (_, __) => const SizedBox(width: 24, height: 16),
-                                      errorWidget: (_, __, ___) => const SizedBox(width: 24, height: 16),
+                                      placeholder: (_, _) => const SizedBox(width: 24, height: 16),
+                                      errorWidget: (_, _, _) => const SizedBox(width: 24, height: 16),
                                     ),
                                   ),
                                 Expanded(

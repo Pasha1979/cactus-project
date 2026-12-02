@@ -1,4 +1,4 @@
-# CONTEXT_CHECKPOINT (автоген) · 2026-11-27 23:15 · `main` · 0548b8f feat(ui): conflict archive screen with res
+# CONTEXT_CHECKPOINT (автоген) · 2026-11-27 23:17 · `main` · e4c3f82 feat: Flutter MCP toolkit (debug-only) + о
 > Страховка внутри сессии. Перед ответвлением/сменой модуля/потерей нити: npm run brain:checkpoint
 
 ## Текущая задача

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_cactus/core/models/photo_passport.dart';
 import 'package:my_cactus/core/sync/photo_passport_manager.dart';

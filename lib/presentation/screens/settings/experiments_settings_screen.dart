@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/feature_flags.dart';
 import '../../../core/logger/app_logger.dart';

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/models/photo_passport.dart';
 import '../../core/sync/photo_passport_manager.dart';
@@ -103,7 +103,7 @@ class _PhotoPassportSectionState extends State<PhotoPassportSection> {
       return CachedNetworkImage(
         imageUrl: filePath,
         fit: BoxFit.cover,
-        errorWidget: (_, __, ___) => const Icon(Icons.broken_image, size: 32),
+        errorWidget: (_, _, _) => const Icon(Icons.broken_image, size: 32),
       );
     }
     final file = File(filePath);
@@ -180,7 +180,7 @@ class _PhotoPassportSectionState extends State<PhotoPassportSection> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: active.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (_, i) => _passportCard(active[i]),
                   ),
                 ),
@@ -205,7 +205,7 @@ class _PhotoPassportSectionState extends State<PhotoPassportSection> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: archived.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (_, i) {
                       final p = archived[i];
                       return Column(
