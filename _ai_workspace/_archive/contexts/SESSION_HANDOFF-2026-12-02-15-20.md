@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-18 · `main` · bcf1162 chore(brain): sync handoff/checkpoint afte
+# HANDOFF (автоген) · 2026-12-02 · `main` · 3505427 chore(brain): handoff после синка issues
 
 Сделано:
-- bcf1162 chore(brain): sync handoff/checkpoint after task 2.2
-- 7833794 feat(sync): connect Supabase and create database sch
-- dc45b26 feat(sync): create architecture and basic infrastruc
-- e02b339 chore(migration): verify build after merge
+- 3505427 chore(brain): handoff после синка issues
+- 468468f chore(scripts): create_issues.mjs — синк brain-вопро
+- c88eccc chore(brain): финальный handoff сессии
+- 837aa21 chore(brain): checkpoint/handoff после миграции mate
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

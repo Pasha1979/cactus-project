@@ -1,4 +1,4 @@
-# CONTEXT_CHECKPOINT (автоген) · 2026-12-02 17:00 · `main` · 6d64bcf feat: миграция на официальный пакет materi
+# CONTEXT_CHECKPOINT (автоген) · 2026-12-02 18:20 · `main` · a6fe703 chore(brain): урок L-37 — flutter-mcp-tool
 > Страховка внутри сессии. Перед ответвлением/сменой модуля/потерей нити: npm run brain:checkpoint
 
 ## Текущая задача

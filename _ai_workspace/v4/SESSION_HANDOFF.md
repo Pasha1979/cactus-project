@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-02 · `main` · 3505427 chore(brain): handoff после синка issues
+# HANDOFF (автоген) · 2026-12-02 · `main` · 562e1aa docs(readme): единый проект (lib/ + androi
 
 Сделано:
+- 562e1aa docs(readme): единый проект (lib/ + android/ + windo
+- a6fe703 chore(brain): урок L-37 — flutter-mcp-toolkit на Win
 - 3505427 chore(brain): handoff после синка issues
 - 468468f chore(scripts): create_issues.mjs — синк brain-вопро
-- c88eccc chore(brain): финальный handoff сессии
-- 837aa21 chore(brain): checkpoint/handoff после миграции mate
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-18 · `main` · 7833794 feat(sync): connect Supabase and create da
+# HANDOFF (автоген) · 2026-12-02 · `main` · a6fe703 chore(brain): урок L-37 — flutter-mcp-tool
 
 Сделано:
-- 7833794 feat(sync): connect Supabase and create database sch
-- dc45b26 feat(sync): create architecture and basic infrastruc
-- e02b339 chore(migration): verify build after merge
-- 7ba3263 chore(migration): merge Android + Windows into singl
+- a6fe703 chore(brain): урок L-37 — flutter-mcp-toolkit на Win
+- 3505427 chore(brain): handoff после синка issues
+- 468468f chore(scripts): create_issues.mjs — синк brain-вопро
+- c88eccc chore(brain): финальный handoff сессии
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
