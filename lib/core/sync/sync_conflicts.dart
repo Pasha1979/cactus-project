@@ -44,7 +44,7 @@ class SyncConflict {
   final DateTime at;
 }
 
-/// Архив конфликтов (Hive-бокс 'sync_conflicts', Box<String>, JSON).
+/// Архив конфликтов (Hive-бокс 'sync_conflicts', `Box<String>`, JSON).
 ///
 /// При конфликте удалённая версия применяется (LWW по серверному
 /// last_modified), а локальная архивируется сюда — для восстановления

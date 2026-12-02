@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -111,7 +110,7 @@ void main() {
     await sl.reset();
   });
 
-  Future<void> _add(String id, String name, String type) => confBox.put(
+  Future<void> add(String id, String name, String type) => confBox.put(
         '$id:${DateTime.now().microsecondsSinceEpoch}_$id',
         jsonEncode({
           'type': type,
@@ -144,8 +143,8 @@ void main() {
   testWidgets('g1: список из двух конфликтов', (tester) async {
     // box.put — disk I/O: только в runAsync (FakeAsync-зона его глушит).
     await tester.runAsync(() async {
-      await _add('p1', 'Echinocereus reichenbachii', 'edit_vs_edit');
-      await _add('p2', 'Gymnocalycium mihanovichii', 'delete_vs_edit');
+      await add('p1', 'Echinocereus reichenbachii', 'edit_vs_edit');
+      await add('p2', 'Gymnocalycium mihanovichii', 'delete_vs_edit');
     });
     await pumpScreen(tester);
 
@@ -158,7 +157,7 @@ void main() {
   // g2: AlertDialog подтверждения восстановления.
   testWidgets('g2: диалог подтверждения восстановления', (tester) async {
     await tester.runAsync(
-        () => _add('p1', 'Echinocereus reichenbachii', 'edit_vs_edit'));
+        () => add('p1', 'Echinocereus reichenbachii', 'edit_vs_edit'));
     await pumpScreen(tester);
 
     await tester.tap(find.text('Вернуть мою локальную версию'));

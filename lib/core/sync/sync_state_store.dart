@@ -1,10 +1,10 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
-/// Хранилище состояния синхронизации (Hive-бокс 'sync_state', Box<String>).
+/// Хранилище состояния синхронизации (Hive-бокс 'sync_state', `Box<String>`).
 ///
 /// Курсоры и штампы — ТОЛЬКО серверные значения (R-046):
 /// - 'pull_cursor' — ISO-строка last_modified последней полученной строки;
-/// - 'stamp:<permanentId>' — серверный last_modified записи на момент
+/// - `stamp:<permanentId>` — серверный last_modified записи на момент
 ///   последнего push/pull (база для LWW при конфликте).
 class SyncStateStore {
   SyncStateStore(this._box);
