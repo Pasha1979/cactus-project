@@ -1,6 +1,6 @@
 # My Cactus — коллекционер кактусов
 
-Flutter-приложение: одно приложение, две платформы — `Android/` и `Windows/` (сейчас две копии проекта). Целевая версия пересборки: **1.2.0**.
+Flutter-приложение: **один проект** с платформенными папками `android/` и `windows/` (общий код в `lib/`). Целевая версия: **1.2.0**.
 
 ## Документы проекта
 
@@ -21,7 +21,7 @@ Flutter-приложение: одно приложение, две платфо
 
 ## Секреты и ключи (env.json)
 
-Ключи API вынесены из кода в локальный файл `env.json` (в `.gitignore`, в репозиторий не попадает). Шаблон — `env.example.json`. Копия `env.json` лежит в корне репозитория; команды выполняются из папки платформы (`Android/` или `Windows/`).
+Ключи API вынесены из кода в локальный файл `env.json` в корне репозитория (в `.gitignore`, в репозиторий не попадает). Шаблон — `env.example.json`. Команды выполняются из корня проекта.
 
 ### env.json (корень репо, НЕ коммитить)
 
@@ -32,29 +32,24 @@ Flutter-приложение: одно приложение, две платфо
   "OPENWEATHER_API_KEY": "...",
   "TRANSLATION_API_TOKEN": "...",
   "TRANSLATION_API_REFERER": "https://lingvanex.com/translate/",
+  "SUPABASE_URL": "https://....supabase.co",
+  "SUPABASE_ANON_KEY": "sb_publishable_...",
   "MSIX_CERT_PASSWORD": "..."
 }
 ```
 
 ### Запуск и сборка
 
-Из папки `Android/` или `Windows/`:
+Из корня проекта:
 
 ```bash
-flutter run --dart-define-from-file=../env.json
-flutter build apk --dart-define-from-file=../env.json
-flutter build windows --dart-define-from-file=../env.json
-```
-
-Если скопировать `env.json` в папку проекта (`Android/env.json` / `Windows/env.json` — тоже в `.gitignore`), команды короче:
-
-```bash
-flutter run --dart-define-from-file=env.json
+flutter run -d windows --dart-define-from-file=env.json
+flutter run -d android --dart-define-from-file=env.json
 flutter build apk --dart-define-from-file=env.json
 flutter build windows --dart-define-from-file=env.json
 ```
 
-Без `env.json` приложение запускается и работает; сервисы с ключами (Яндекс.Диск, погода, переводчик) пишут в лог «Ключ ИМЯ_КЛЮЧА не настроен (env.json)» и пропускают запрос — краша нет.
+**Важно:** без `--dart-define-from-file=env.json` ключи не попадают в приложение — все сервисы с ключами (Supabase-синхронизация, Яндекс.Диск, погода, переводчик) молча работают в локальном режиме, краша нет. То же при полном отсутствии `env.json`: сервисы пишут в лог «Ключ ИМЯ_КЛЮЧА не настроен (env.json)» и пропускают запрос.
 
 ### Подпись MSIX (Windows-пакет)
 
