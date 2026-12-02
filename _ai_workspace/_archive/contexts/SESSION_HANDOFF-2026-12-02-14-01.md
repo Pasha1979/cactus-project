@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-17 · `main` · 7ba3263 chore(migration): merge Android + Windows 
+# HANDOFF (автоген) · 2026-12-02 · `main` · 6d64bcf feat: миграция на официальный пакет materi
 
 Сделано:
-- 7ba3263 chore(migration): merge Android + Windows into singl
-- e4e336f chore(migration): plan for merging Android + Windows
-- 34aef82 chore(cleanup): remove 100+ MB of IDE caches and bui
-- d9c5125 chore(secrets): move API keys to gitignored env.json
+- 6d64bcf feat: миграция на официальный пакет material_ui (flu
+- 2ddb3f1 fix: устранены предупреждения flutter analyze (doc-к
+- e4c3f82 feat: Flutter MCP toolkit (debug-only) + официальный
+- 0548b8f feat(ui): conflict archive screen with restore/keep 
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
