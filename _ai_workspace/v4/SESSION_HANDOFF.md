@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-02 · `main` · 2ddb3f1 fix: устранены предупреждения flutter anal
+# HANDOFF (автоген) · 2026-12-02 · `main` · 6d64bcf feat: миграция на официальный пакет materi
 
 Сделано:
+- 6d64bcf feat: миграция на официальный пакет material_ui (flu
 - 2ddb3f1 fix: устранены предупреждения flutter analyze (doc-к
 - e4c3f82 feat: Flutter MCP toolkit (debug-only) + официальный
 - 0548b8f feat(ui): conflict archive screen with restore/keep 
-- 980a1d7 fix(audit): unify photo subsystem, trash queue, free
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
