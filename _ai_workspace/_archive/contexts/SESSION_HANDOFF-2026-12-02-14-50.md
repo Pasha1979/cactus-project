@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-18 · `main` · e02b339 chore(migration): verify build after merge
+# HANDOFF (автоген) · 2026-12-02 · `main` · c88eccc chore(brain): финальный handoff сессии
 
 Сделано:
-- e02b339 chore(migration): verify build after merge
-- 7ba3263 chore(migration): merge Android + Windows into singl
-- e4e336f chore(migration): plan for merging Android + Windows
-- 34aef82 chore(cleanup): remove 100+ MB of IDE caches and bui
+- c88eccc chore(brain): финальный handoff сессии
+- 837aa21 chore(brain): checkpoint/handoff после миграции mate
+- 6d64bcf feat: миграция на официальный пакет material_ui (flu
+- 2ddb3f1 fix: устранены предупреждения flutter analyze (doc-к
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

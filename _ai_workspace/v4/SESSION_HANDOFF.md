@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-02 · `main` · 837aa21 chore(brain): checkpoint/handoff после миг
+# HANDOFF (автоген) · 2026-12-02 · `main` · 468468f chore(scripts): create_issues.mjs — синк b
 
 Сделано:
+- 468468f chore(scripts): create_issues.mjs — синк brain-вопро
+- c88eccc chore(brain): финальный handoff сессии
 - 837aa21 chore(brain): checkpoint/handoff после миграции mate
 - 6d64bcf feat: миграция на официальный пакет material_ui (flu
-- 2ddb3f1 fix: устранены предупреждения flutter analyze (doc-к
-- e4c3f82 feat: Flutter MCP toolkit (debug-only) + официальный
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
