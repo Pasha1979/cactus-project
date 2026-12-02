@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-18 · `main` · dc45b26 feat(sync): create architecture and basic 
+# HANDOFF (автоген) · 2026-12-02 · `main` · 468468f chore(scripts): create_issues.mjs — синк b
 
 Сделано:
-- dc45b26 feat(sync): create architecture and basic infrastruc
-- e02b339 chore(migration): verify build after merge
-- 7ba3263 chore(migration): merge Android + Windows into singl
-- e4e336f chore(migration): plan for merging Android + Windows
+- 468468f chore(scripts): create_issues.mjs — синк brain-вопро
+- c88eccc chore(brain): финальный handoff сессии
+- 837aa21 chore(brain): checkpoint/handoff после миграции mate
+- 6d64bcf feat: миграция на официальный пакет material_ui (flu
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

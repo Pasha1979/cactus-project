@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-02 · `main` · 468468f chore(scripts): create_issues.mjs — синк b
+# HANDOFF (автоген) · 2026-12-02 · `main` · 3505427 chore(brain): handoff после синка issues
 
 Сделано:
+- 3505427 chore(brain): handoff после синка issues
 - 468468f chore(scripts): create_issues.mjs — синк brain-вопро
 - c88eccc chore(brain): финальный handoff сессии
 - 837aa21 chore(brain): checkpoint/handoff после миграции mate
-- 6d64bcf feat: миграция на официальный пакет material_ui (flu
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
