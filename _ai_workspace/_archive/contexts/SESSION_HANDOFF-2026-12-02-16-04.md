@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-11-18 · `main` · e91eabe feat(sync): push pipeline with outbox and 
+# HANDOFF (автоген) · 2026-12-02 · `main` · 01d1e98 chore(brain): handoff
 
 Сделано:
-- e91eabe feat(sync): push pipeline with outbox and server-sid
-- bcf1162 chore(brain): sync handoff/checkpoint after task 2.2
-- 7833794 feat(sync): connect Supabase and create database sch
-- dc45b26 feat(sync): create architecture and basic infrastruc
+- 01d1e98 chore(brain): handoff
+- 562e1aa docs(readme): единый проект (lib/ + android/ + windo
+- a6fe703 chore(brain): урок L-37 — flutter-mcp-toolkit на Win
+- 3505427 chore(brain): handoff после синка issues
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
