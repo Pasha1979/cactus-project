@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+// table_calendar собран на legacy flutter/material — InkWell внутри
+// требует Material-ancestor именно из legacy-дерева.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show Material;
 import '../providers/providers.dart';
 import '../../core/utils/responsive_helper.dart';
 
@@ -135,7 +139,9 @@ class _CareCalendarScreenState extends State<CareCalendarScreen>
               // Адаптивный календарь
               SizedBox(
                 height: Responsive.isMobile(context) ? 340 : 400,
-                child: TableCalendar(
+                child: legacy.Material(
+                  color: Colors.transparent,
+                  child: TableCalendar(
                   firstDay: DateTime(2000),
                   lastDay: DateTime(2100),
                   focusedDay: _focusedDay,
@@ -215,6 +221,7 @@ class _CareCalendarScreenState extends State<CareCalendarScreen>
 
                       return markers.isNotEmpty ? Stack(children: markers) : null;
                     },
+                  ),
                   ),
                 ),
               ),

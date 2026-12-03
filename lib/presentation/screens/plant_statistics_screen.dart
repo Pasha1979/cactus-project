@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:table_calendar/table_calendar.dart';
+// table_calendar собран на legacy flutter/material — InkWell внутри
+// требует Material-ancestor именно из legacy-дерева.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show Material;
 import 'package:provider/provider.dart';
 import '../../data/models/plant.dart';
 import '../providers/providers.dart';
@@ -234,7 +238,9 @@ class PlantStatisticsScreenState extends State<PlantStatisticsScreen>
       events[date] = [record.event];
     }
 
-    return TableCalendar(
+    return legacy.Material(
+      color: Colors.transparent,
+      child: TableCalendar(
       firstDay: DateTime(widget.plant.year, 1, 1),
       lastDay: DateTime.now().add(const Duration(days: 365)),
       focusedDay: DateTime.now(),
@@ -304,6 +310,7 @@ class PlantStatisticsScreenState extends State<PlantStatisticsScreen>
       onDaySelected: (selectedDay, focusedDay) {
         _showFloweringDialog(selectedDay, plantCrud);
       },
+      ),
     );
   }
 
