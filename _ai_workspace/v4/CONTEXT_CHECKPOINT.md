@@ -1,4 +1,4 @@
-# CONTEXT_CHECKPOINT (автоген) · 2026-12-03 13:15 · `main` · 9fba5d7 chore(brain): sync + T-34 (продолжить обсу
+# CONTEXT_CHECKPOINT (автоген) · 2026-12-03 14:06 · `main` · a2c0fae feat(entities): T-19 — 5 сущностей VISION 
 > Страховка внутри сессии. Перед ответвлением/сменой модуля/потерей нити: npm run brain:checkpoint
 
 ## Текущая задача
