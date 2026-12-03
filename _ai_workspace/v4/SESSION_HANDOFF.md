@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-03 · `main` · dad78b3 chore(brain): статус + handoff после UI-sm
+# HANDOFF (автоген) · 2026-12-03 · `main` · 8d5415c chore(brain): checkpoint + урок L-38 (Hive
 
 Сделано:
+- 8d5415c chore(brain): checkpoint + урок L-38 (Hive lock при 
 - dad78b3 chore(brain): статус + handoff после UI-smoke-теста
 - d20ba5e fix(ui): TableCalendar в legacy Material — 'No Mater
 - ee63422 docs: аудит Q-2/Q-3/Q-5 — статусы в questions.md, ко
-- 01d1e98 chore(brain): handoff
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

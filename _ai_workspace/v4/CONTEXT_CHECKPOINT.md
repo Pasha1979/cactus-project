@@ -1,4 +1,4 @@
-# CONTEXT_CHECKPOINT (автоген) · 2026-12-03 03:20 · `main` · dad78b3 chore(brain): статус + handoff после UI-sm
+# CONTEXT_CHECKPOINT (автоген) · 2026-12-03 03:32 · `main` · 8d5415c chore(brain): checkpoint + урок L-38 (Hive
 > Страховка внутри сессии. Перед ответвлением/сменой модуля/потерей нити: npm run brain:checkpoint
 
 ## Текущая задача
