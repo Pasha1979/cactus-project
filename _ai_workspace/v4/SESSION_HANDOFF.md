@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-03 · `main` · 8d5415c chore(brain): checkpoint + урок L-38 (Hive
+# HANDOFF (автоген) · 2026-12-03 · `main` · 9fba5d7 chore(brain): sync + T-34 (продолжить обсу
 
 Сделано:
+- 9fba5d7 chore(brain): sync + T-34 (продолжить обсуждение Q-4
 - 8d5415c chore(brain): checkpoint + урок L-38 (Hive lock при 
 - dad78b3 chore(brain): статус + handoff после UI-smoke-теста
 - d20ba5e fix(ui): TableCalendar в legacy Material — 'No Mater
-- ee63422 docs: аудит Q-2/Q-3/Q-5 — статусы в questions.md, ко
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
