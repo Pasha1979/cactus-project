@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-03 · `main` · 392d351 docs(brain): Q-4 решён — D-28 сущности пов
+# HANDOFF (автоген) · 2026-12-03 · `main` · a2c0fae feat(entities): T-19 — 5 сущностей VISION 
 
 Сделано:
+- a2c0fae feat(entities): T-19 — 5 сущностей VISION поверх Hiv
 - 392d351 docs(brain): Q-4 решён — D-28 сущности поверх Hive; 
 - 9fba5d7 chore(brain): sync + T-34 (продолжить обсуждение Q-4
 - 8d5415c chore(brain): checkpoint + урок L-38 (Hive lock при 
-- dad78b3 chore(brain): статус + handoff после UI-smoke-теста
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)
