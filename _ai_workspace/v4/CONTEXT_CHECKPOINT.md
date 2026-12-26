@@ -1,4 +1,4 @@
-# CONTEXT_CHECKPOINT (автоген) · 2026-12-26 16:58 · `main` · ceb19bf chore(brain): checkpoint после T-19 (сущно
+# CONTEXT_CHECKPOINT (автоген) · 2026-12-26 16:59 · `main` · a4c9f82 feat(brain): синхронизация Devin между ПК 
 > Страховка внутри сессии. Перед ответвлением/сменой модуля/потерей нити: npm run brain:checkpoint
 
 ## Текущая задача
