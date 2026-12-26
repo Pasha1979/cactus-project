@@ -1,4 +1,4 @@
-# DEVIN INVENTORY (автоген) · 2026-12-26 · `main` · ceb19bf chore(brain): checkpoint после T-19 (сущно
+# DEVIN INVENTORY (автоген) · 2026-12-26 · `main` · 4b77218 chore(brain): checkpoint + handoff после с
 
 > Эталон для синхронизации. Обновление: `npm run brain:devin-inv`.
 > Runbook: `_ai_workspace/v4/DEVIN_SYNC.md`.
@@ -8,8 +8,8 @@
 - Devin config dir: `C:\Users\user\AppData\Roaming\devin`
 
 ## Проект (git)
-- remote: https://github.com/Pasha1979/cactus-project.git · ветка: `main` · последнего коммита: ceb19bf chore(brain): checkpoint после T-19 (сущности VISION)
-- Незакоммиченных изменений на момент генерации: 6
+- remote: https://github.com/Pasha1979/cactus-project.git · ветка: `main` · последнего коммита: 4b77218 chore(brain): checkpoint + handoff после синхронизации Devin
+- Незакоммиченных изменений на момент генерации: 5
 
 ## Плагины (1)
 | Плагин | Origin | Тип |
@@ -47,6 +47,7 @@ _Проектные local MCP: нет_
 - Git hooks: `scripts/hooks/` (install.mjs, post-commit) — ставятся `npm install` (prepare)
 - Always-on правила: `.windsurfrules`, `_ai_workspace/v4/04_ПРАВИЛА.md`
 - Глобальные правила Windsurf: `~/.codeium/windsurf/memories/global_rules.md` (сейчас пуст)
+- Глобальные правила Devin: `_ai_workspace/devin-config/user-AGENTS.md` → `%APPDATA%\devin\AGENTS.md` (триггер команды синхронизации на уровне пользователя)
 
 ## Внешние программы (нужны для MCP/проекта)
 | Программа | Установлена | Версия |

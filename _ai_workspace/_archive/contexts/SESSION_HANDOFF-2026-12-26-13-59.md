@@ -1,10 +1,10 @@
-# HANDOFF (автоген) · 2026-12-26 · `main` · ceb19bf chore(brain): checkpoint после T-19 (сущно
+# HANDOFF (автоген) · 2026-12-26 · `main` · a4c9f82 feat(brain): синхронизация Devin между ПК 
 
 Сделано:
+- a4c9f82 feat(brain): синхронизация Devin между ПК — DEVIN_SY
 - ceb19bf chore(brain): checkpoint после T-19 (сущности VISION
 - a2c0fae feat(entities): T-19 — 5 сущностей VISION поверх Hiv
 - 392d351 docs(brain): Q-4 решён — D-28 сущности поверх Hive; 
-- 9fba5d7 chore(brain): sync + T-34 (продолжить обсуждение Q-4
 
 Дальше:
 1. Завершить миграцию мозга v4 (реестры+v4+архив+скрипты→проверка→коммит)

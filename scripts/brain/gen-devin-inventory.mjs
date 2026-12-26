@@ -83,6 +83,7 @@ writeFileSync(join(CANON,'README.md'),`# Канонические копии к�
 Обновляются командой \`npm run brain:devin-inv\`. НЕ редактировать вручную —
 источник истины: %APPDATA%\\devin\\ и .devin/ проекта.
 Секреты сюда НЕ копируются (.devin/mcp_config.local.json, OAuth-токены).
+Исключение: user-AGENTS.md — рукописный канонический файл (не автоген).
 `);
 
 // ---------- markdown ----------
@@ -119,6 +120,7 @@ ${(userCfg.permissions?.allow||[]).length} правил allow · deny: ${(userCf
 - Git hooks: \`scripts/hooks/\` (${hooks}) — ставятся \`npm install\` (prepare)
 - Always-on правила: ${rules.map(r=>'`'+r+'`').join(', ')}
 - Глобальные правила Windsurf: \`~/.codeium/windsurf/memories/global_rules.md\` (сейчас пуст)
+- Глобальные правила Devin: \`_ai_workspace/devin-config/user-AGENTS.md\` → \`%APPDATA%\\devin\\AGENTS.md\` (триггер команды синхронизации на уровне пользователя)
 
 ## Внешние программы (нужны для MCP/проекта)
 | Программа | Установлена | Версия |

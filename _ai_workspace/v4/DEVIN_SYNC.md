@@ -1,117 +1,133 @@
-# DEVIN SYNC — runbook полной синхронизации (v1, 26.12.2026)
+# DEVIN SYNC — runbook полной синхронизации (v2, 26.12.2026)
 
-> **Триггер:** пользователь пишет «Синхронизируй проект и Devin» (или похожее).
-> **Роль документа:** Devin на ЛЮБОМ компьютере читает этот файл и приводит
-> проект + локальные настройки Devin к эталону с GitHub.
-> **Эталон-инвентарь:** `_ai_workspace/v4/DEVIN_INVENTORY.md` (автоген,
-> обновляется `npm run brain:devin-inv`).
-> **Канонические конфиги:** `_ai_workspace/devin-config/` (автоген, НЕ редактировать).
+> **Триггер:** «Синхронизируй проект и Devin» / «подтяни cactus-project» и т.п.
+> **Роль:** Devin на ЛЮБОМ компьютере выполняет шаги ниже без участия
+> пользователя, кроме OAuth-логинов в браузере (шаг 5).
+> **Эталон:** `_ai_workspace/v4/DEVIN_INVENTORY.md` ·
+> **Конфиги:** `_ai_workspace/devin-config/` (источник, НЕ редактировать).
 
 ## Принципы
 
-- Источник истины по КОДУ и конфигам Devin — этот git-репозиторий.
-- Секреты и OAuth-токены в репо НЕ хранятся — их получают заново локально.
-- Ничего не удалять на целевой машине без подтверждения; отличия репортить.
-- В конце — `npm run brain:devin-inv` + при расхождениях обновить инвентарь
-  и закоммитить (это и есть «обновление руководства»).
+- Источник истины — этот git-репозиторий (`github.com/Pasha1979/cactus-project`).
+- ВСЁ автоматизируется: Devin сам клонирует/пуллит, копирует конфиги,
+  правит пути под локальное имя пользователя, ставит зависимости.
+- Секреты/OAuth в репо не хранятся — только повторный логин.
+- Ничего не удалять без подтверждения; отличия — репортить.
+- В конце: `npm run brain:devin-inv` + commit/push обновлённого эталона.
 
-## Шаг 0. Проверка окружения (Windows)
+## Шаг 0. НАЙТИ ИЛИ СКОПИРОВАТЬ РЕПОЗИТОРИЙ (полностью автоматом)
 
-Нужны: `git`, `node`+`npm`, `flutter`, `dart`, `uv`/`uvx`.
-Отсутствующие ставить через winget (спросить пользователя перед установкой):
+Выполняет Devin. Порядок:
+
+1. Проверить, не открыт ли уже репозиторий: `git remote get-url origin`
+   содержит `Pasha1979/cactus-project` → работаем в нём.
+2. Иначе поиск по типичным местам:
+   `%USERPROFILE%\CascadeProjects\cactus-project`, `%USERPROFILE%\Documents`,
+   `%USERPROFILE%\Desktop`, `%USERPROFILE%` (имя `cactus-project`).
+3. Не найден → клонировать:
+   ```bat
+   mkdir "%USERPROFILE%\CascadeProjects" 2>nul
+   git clone https://github.com/Pasha1979/cactus-project.git "%USERPROFILE%\CascadeProjects\cactus-project"
+   cd /d "%USERPROFILE%\CascadeProjects\cactus-project"
+   ```
+4. Если репо найден, но устарел: `git fetch origin && git checkout main && git pull --ff-only`.
+   Грязное дерево → `git stash -u` + сообщить пользователю.
+5. `npm install` (ставит зависимости и git-хуки через prepare).
+
+> Бутстрап один раз: чтобы Devin ЗНАЛ про этот runbook на чужом ПК,
+> либо репо уже открыт, либо сработало глобальное правило
+> `%APPDATA%\devin\AGENTS.md` (шаг 2 ставит его при первой синхронизации;
+> до этого — пользователь один раз просит «склонируй
+> github.com/Pasha1979/cactus-project и синхронизируй»).
+
+## Шаг 1. ОКРУЖЕНИЕ (автоматическая проверка, установка — с подтверждением)
 
 ```bat
 git --version && node --version && flutter --version && dart --version && uv --version
-winget install Git.Git OpenJS.NodeJS.LTS Flutter.Flutter astral-sh.uv
 ```
 
-Devin Desktop должен быть установлен и выполнен вход в ТОТ ЖЕ аккаунт Devin
-(плагины account-upload и personal manifest подтягиваются из облака сами).
+Недостающее предложить через winget (спросить перед установкой):
+`Git.Git`, `OpenJS.NodeJS.LTS`, `Flutter.Flutter`, `astral-sh.uv`.
+Devin Desktop должен быть залогинен в ТОТ ЖЕ аккаунт — плагины
+(account-upload) и personal manifest подтянутся из облака сами.
 
-## Шаг 1. Проект
+## Шаг 2. КОНФИГИ DEVIN (автоматом, включая чужое имя пользователя)
 
-```bat
-git clone https://github.com/Pasha1979/cactus-project.git   :: если папки нет
-cd cactus-project
-git fetch origin && git checkout main && git pull --ff-only :: если есть
-npm install                                                :: prepare → git hooks
-```
+`%DEVIN%` = `%APPDATA%\devin`. Целевые файлы:
 
-Если есть локальные незакоммиченные правки — `git stash` и сообщить пользователю.
-
-## Шаг 2. Пользовательские конфиги Devin
-
-Файлы-источники (в репо): `_ai_workspace/devin-config/`
-Файлы-цели: `%APPDATA%\devin\` (обычно `C:\Users\<имя>\AppData\Roaming\devin\`)
-
-| Откуда | Куда |
+| Источник (в репо) | Цель |
 |---|---|
-| `user-config.json` | `%APPDATA%\devin\config.json` |
-| `user-mcp_config.json` | `%APPDATA%\devin\mcp_config.json` |
-| `project-mcp_config.json` | уже в git: `.devin/mcp_config.json` |
+| `devin-config/user-config.json` | `%DEVIN%\config.json` |
+| `devin-config/user-mcp_config.json` | `%DEVIN%\mcp_config.json` |
+| `devin-config/user-AGENTS.md` | `%DEVIN%\AGENTS.md` |
+| `.devin/mcp_config.json` | уже в git, проверь наличие |
 
-Перед копированием: если имя пользователя на этой машине НЕ `user` — заменить
-в путях `C:\Users\user` на актуальное (встречается в `davinci-resolve`).
+**Автозамена путей** — обязательна, если `%USERNAME%` ≠ `user`.
+PowerShell, для каждого скопированного json:
 
-Существующие на целевой машине конфиги сохранить как `*.bak-<дата>` перед
-перезаписью. `.devin/mcp_config.local.json` (секреты) НЕ трогать — его нет в репо.
+```powershell
+$p='%APPDATA%\devin\mcp_config.json'
+(Get-Content $p -Raw) -replace [regex]::Escape('C:\Users\user'), $env:USERPROFILE |
+  Set-Content $p -Encoding UTF8
+```
 
-## Шаг 3. MCP: проверка и авторизация
+(то же для `config.json`; в `AGENTS.md` путей нет).
+Перед перезаписью существующих файлов — бэкап `*.bak-<дата>`.
+`.devin/mcp_config.local.json` и `mcp\oauth\` НЕ трогать (секреты, локальные).
+
+## Шаг 3. ПРОВЕРКА MCP
 
 ```bat
 devin mcp list
 ```
 
-- HTTP/OAuth-серверы (github и др.) → `devin mcp login <имя>` (откроет браузер).
-- Серверы со `disabled: true` (unity, davinci-resolve, windows-mcp) — оставить
-  выключенными; их программы ставить НЕ нужно, пока не попросят.
-- stdio-серверы проверить: `context7` (npx), `dart` (flutter SDK).
+Сверить с `_ai_workspace/v4/DEVIN_INVENTORY.md`:
+- активные: `context7` (npx), `github` (HTTP), проектные `dart`,
+  `flutter-mcp-toolkit`;
+- выключенные (`disabled:true`): `unity`, `davinci-resolve`, `windows-mcp` —
+  конфиги копируются, программы НЕ ставим;
+- OAuth: `devin mcp login github` (и другие HTTP-серверы при запросе auth).
 
-## Шаг 4. Локальные зависимости проекта (вне git)
+## Шаг 4. ЛОКАЛЬНАЯ ЗАВИСИМОСТЬ flutter-mcp-toolkit (автоматом)
 
-`_local_untracked/mcp_flutter` — MCP-сервер flutter-mcp-toolkit (нужен для
-flutter-mcp-toolkit коннектора проекта). В git НЕ входит.
+`_local_untracked/mcp_flutter` вне git. Если отсутствует:
 
 ```bat
-mkdir _local_untracked
+mkdir _local_untracked 2>nul
 git clone https://github.com/Arenukvern/mcp_flutter _local_untracked/mcp_flutter
 cd _local_untracked/mcp_flutter
-git checkout d5b307317adaa2c2a755509316fbd7b1f58ab49e   :: пин из DEVIN_INVENTORY
+git checkout d5b307317adaa2c2a755509316fbd7b1f58ab49e
 cd mcp_server_dart && dart pub get && cd ..\..
 ```
 
-Проверка: `dart _local_untracked/mcp_flutter/mcp_server_dart/bin/flutter_mcp_toolkit_server.dart --help`
-(или просто запустить Devin — сервер стартует сам).
+Пин-коммит — из DEVIN_INVENTORY.md (актуальное значение там).
 
-## Шаг 5. Плагины, skills, hooks, правила
+## Шаг 5. ПЛАГИНЫ / SKILLS / HOOKS / ПРАВИЛА
 
-- Плагины: после входа в аккаунт — `devin plugins list` (эталон: `devin_playbooks`).
-- Skills: из плагинов + `.devin/skills/` (в git).
-- Git hooks: `npm install` уже поставил `scripts/hooks/post-commit`.
-- Always-on правила: `.windsurfrules`, `_ai_workspace/v4/04_ПРАВИЛА.md` — в git,
-  подхватываются сами. Глобальные `~/.codeium/windsurf/memories/global_rules.md`
-  сейчас пусты — переносить нечего.
-- Сессии/история чатов НЕ синхронизируются (и не нужно).
+- Плагины: `devin plugins list` — эталон `devin_playbooks` (managed, из облака).
+- Skills: плагины + `.devin/skills/` (в git).
+- Git hooks: ставятся `npm install` (prepare → scripts/hooks/).
+- Always-on правила: `.windsurfrules`, `v4/04_ПРАВИЛА.md` — в git.
+- Глобальные: `user-AGENTS.md` → `%APPDATA%\devin\AGENTS.md` (шаг 2).
+- История сессий НЕ синхронизируется — и не нужна.
 
-## Шаг 6. Верификация и обновление руководства
+## Шаг 6. ВЕРИФИКАЦИЯ + ОБНОВЛЕНИЕ ЭТАЛОНА
 
 ```bat
 npm run brain:devin-inv
 ```
 
-Сравнить свежий `_ai_workspace/v4/DEVIN_INVENTORY.md` с эталоном в git:
-- Отличия только в путях/датах → ОК.
-- Отличия в СПИСКАХ (MCP, plugins, skills, tools) → устранить и перегенерировать.
-- Если на ЭТОМ компьютере что-то меняли в Devin (новый MCP, плагин, permission)
-  → обязательно `npm run brain:devin-inv` + commit + push, чтобы эталон обновился.
+- Расхождения только в путях/датах/версии ПО → ОК.
+- Расхождения в списках MCP/plugins/skills/tools → устранить, перегенерировать.
+- На машине-ИСТОЧНИКЕ после любых изменений Devin-конфигов:
+  `npm run brain:devin-inv` + commit + push — эталон всегда свежий.
 
-Финальный статус пользователю простым языком: что синхронизировано, что
-потребовало логина/установки, что осталось отличаться.
+Отчёт пользователю простым языком: что синхронизировано, где потребовался
+логин, что осталось отличаться.
 
-## Известные ограничения
+## Ограничения
 
-- Пути в конфигах содержат `C:\Users\user` — на машине с другим именем
-  пользователя править после копирования (шаг 2).
-- `davinci-resolve`, `unity`, `windows-mcp` выключены — конфиги копируются,
-  но программы-источники не ставим.
-- OAuth-токены (`%APPDATA%\devin\mcp\oauth`) локальны — только `devin mcp login`.
+- OAuth-токены локальны → `devin mcp login` на каждой машине (неизбежно).
+- Имена путей правятся автоматически (шаг 2), но экзотику (`%APPDATA%`
+  перенаправлен и т.п.) — репортить.
+- Disabled MCP-серверы: конфиг есть, программа не нужна.
